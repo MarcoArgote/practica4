@@ -1,0 +1,44 @@
+<div class="todo-list-container">
+  
+  <!-- Estadísticas -->
+  <div class="stats" *ngIf="todos.length > 0">
+    <span class="stat-item">
+      Total: <strong>{{ todos.length }}</strong>
+    </span>
+    <span class="stat-item">
+      Pendientes: <strong>{{ activeTodos.length }}</strong>
+    </span>
+    <span class="stat-item">
+      Completadas: <strong>{{ completedTodos.length }}</strong>
+    </span>
+  </div>
+
+  <!-- Lista de tareas pendientes -->
+  <div class="section" *ngIf="activeTodos.length > 0">
+    <h3 class="section-title">📋 Tareas Pendientes</h3>
+    <div class="todo-items">
+      <app-todo-item 
+        *ngFor="let todo of activeTodos" 
+        [todo]="todo">
+      </app-todo-item>
+    </div>
+  </div>
+
+  <!-- Lista de tareas completadas -->
+  <div class="section" *ngIf="completedTodos.length > 0">
+    <h3 class="section-title">✅ Tareas Completadas</h3>
+    <div class="todo-items completed-section">
+      <app-todo-item 
+        *ngFor="let todo of completedTodos" 
+        [todo]="todo">
+      </app-todo-item>
+    </div>
+  </div>
+
+  <!-- Mensaje cuando no hay tareas -->
+  <div class="empty-state" *ngIf="todos.length === 0">
+    <h3>🎉 ¡Todo listo!</h3>
+    <p>No tienes tareas pendientes. Añade una nueva tarea para comenzar.</p>
+  </div>
+
+</div>

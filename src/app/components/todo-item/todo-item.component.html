@@ -1,0 +1,52 @@
+<div class="todo-item" [class.completed]="todo.completed">
+  
+  <!-- Modo de visualización -->
+  <div *ngIf="!isEditing" class="todo-content">
+    <div class="todo-main">
+      <input 
+        type="checkbox" 
+        [checked]="todo.completed"
+        (change)="toggleComplete()"
+        class="todo-checkbox">
+      <span class="todo-title" [class.completed-text]="todo.completed">
+        {{ todo.title }}
+      </span>
+    </div>
+    
+    <div class="todo-actions">
+      <button 
+        class="btn btn-sm btn-outline" 
+        (click)="startEdit()"
+        [disabled]="todo.completed"
+        title="Editar">
+        ✏️
+      </button>
+      <button 
+        class="btn btn-sm btn-danger" 
+        (click)="deleteTodo()"
+        title="Eliminar">
+        🗑️
+      </button>
+    </div>
+  </div>
+
+  <!-- Modo de edición -->
+  <div *ngIf="isEditing" class="edit-content">
+    <input 
+      type="text" 
+      [(ngModel)]="editTitle"
+      class="form-control edit-input"
+      (keyup.enter)="saveEdit()"
+      (keyup.escape)="cancelEdit()"
+      #editInput>
+    
+    <div class="edit-actions">
+      <button class="btn btn-sm btn-success" (click)="saveEdit()">💾</button>
+      <button class="btn btn-sm btn-secondary" (click)="cancelEdit()">❌</button>
+    </div>
+  </div>
+
+  <div class="todo-date">
+    Creada: {{ todo.createdAt | date:'short' }}
+  </div>
+</div>

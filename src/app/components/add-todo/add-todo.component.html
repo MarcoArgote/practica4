@@ -1,0 +1,17 @@
+<form (ngSubmit)="onSubmit()" class="add-todo-form">
+  <div class="input-group">
+    <input 
+      type="text" 
+      [(ngModel)]="newTodoTitle"
+      name="newTodo"
+      placeholder="Añadir nueva tarea..."
+      class="form-control todo-input"
+      maxlength="100">
+    <button 
+      type="submit" 
+      class="btn btn-primary"
+      [disabled]="!newTodoTitle.trim()">
+      Añadir
+    </button>
+  </div>
+</form>
